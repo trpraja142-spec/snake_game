@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07110f" />
+    <meta name="description" content="A neon arcade Snake game." />
+    <title>Neon Snake</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="arcade-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Neon Snake home">
+          <span class="wordmark-mark" aria-hidden="true">S</span>
+          <span>NEON<span class="wordmark-light">SNAKE</span></span>
+        </a>
+        <div class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="status-label">READY TO PLAY</span></div>
+      </header>
+
+      <section class="game-layout" aria-label="Snake game">
+        <div class="game-column">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">ARCADE / 001</p>
+              <h1>Snake <span>in the neon</span></h1>
+            </div>
+            <label class="difficulty-control" for="difficulty">
+              <span>PACE</span>
+              <select id="difficulty" aria-label="Game difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="board-frame">
+            <div class="board-topline"><span>FIELD 25 × 25</span><span id="speed-label">MEDIUM · 1×</span></div>
+            <div class="canvas-wrap">
+              <canvas id="game-canvas" width="600" height="600" aria-label="Snake game board" role="img"></canvas>
+              <section class="game-overlay" id="game-overlay" aria-live="polite">
+                <div class="overlay-content">
+                  <span class="overlay-kicker" id="overlay-kicker">INSERT COIN</span>
+                  <h2 id="overlay-title">Ready?</h2>
+                  <p id="overlay-copy">Collect the glow. Don't hit the edge.</p>
+                  <p class="final-score" id="final-score" hidden>FINAL SCORE <strong>0</strong></p>
+                  <button class="button button-primary" id="start-button" type="button">
+                    <span class="button-icon" aria-hidden="true">▶</span><span>Start game</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="mobile-controls" aria-label="Touch direction controls">
+            <button type="button" class="direction-button direction-up" data-direction="up" aria-label="Move up">↑</button>
+            <button type="button" class="direction-button direction-left" data-direction="left" aria-label="Move left">←</button>
+            <button type="button" class="direction-button direction-down" data-direction="down" aria-label="Move down">↓</button>
+            <button type="button" class="direction-button direction-right" data-direction="right" aria-label="Move right">→</button>
+          </div>
+        </div>
+
+        <aside class="side-panel" aria-label="Game information and controls">
+          <section class="score-block">
+            <div class="panel-label"><span class="label-mark" aria-hidden="true">✳</span> YOUR RUN</div>
+            <div class="score-value" id="score-value">00</div>
+            <div class="score-caption">POINTS EARNED</div>
+            <div class="score-divider"></div>
+            <div class="best-row"><span>PERSONAL BEST</span><strong id="best-value">00</strong></div>
+          </section>
+
+          <section class="controls-block">
+            <div class="panel-label">HOW TO PLAY</div>
+            <div class="key-guide">
+              <div class="key-arrows" aria-hidden="true"><kbd>↑</kbd><span><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
+              <span>MOVE</span>
+            </div>
+            <div class="key-guide"><div class="key-pair"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span>ALTERNATE</span></div>
+            <div class="key-guide"><div class="key-pair"><kbd>SPACE</kbd></div><span>PAUSE</span></div>
+          </section>
+
+          <div class="action-buttons">
+            <button class="button button-secondary" id="pause-button" type="button" disabled><span aria-hidden="true">Ⅱ</span> Pause</button>
+            <button class="button button-quiet" id="restart-button" type="button" disabled><span aria-hidden="true">↻</span> Restart</button>
+          </div>
+          <p class="tip"><span aria-hidden="true">●</span> Every bite makes you faster.</p>
+        </aside>
+      </section>
+      <footer class="footer"><span>STAY SHARP. KEEP MOVING.</span><span>NEON ARCADE <span class="footer-divider">/</span> 01</span></footer>
+    </main>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
